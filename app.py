@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, session, redirect
+import os
 from rag.pdf_loader import load_pdf
 from rag.chunking import create_chunks
 from rag.embeddings import get_embeddings
@@ -122,5 +123,7 @@ def new_chat():
     return redirect("/")
 
 
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
